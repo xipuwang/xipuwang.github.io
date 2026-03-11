@@ -3,99 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XiPu Wang | Research & Projects</title>
-    
+    <title>XiPu Wang | Projects</title>
     <style>
-        body {
-            background-color: #f5f5f7; color: #1d1d1f; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0; padding: 0; -webkit-font-smoothing: antialiased; 
+        /* Light Mode */
+        body { 
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; 
+            color: #333; background-color: #fff; line-height: 1.6; margin: 0; padding: 0; 
+            transition: background-color 0.3s, color 0.3s; 
+            overflow-y: scroll;
         }
+        
+        .top-nav { display: flex; justify-content: center; align-items: center; padding: 25px 0; border-bottom: 1px solid #eaeaea; background-color: #fafafa; transition: background-color 0.3s, border-color 0.3s; }
+        .top-nav a { text-decoration: none; color: #555; font-size: 16px; font-weight: bold; margin: 0 20px; transition: color 0.2s; }
+        .top-nav a:hover, .top-nav a.active { color: #004b87; }
+        
+        
+        .theme-toggle-btn { background: none; border: none; cursor: pointer; margin-left: 20px; padding: 5px; display: flex; align-items: center; justify-content: center; outline: none; }
+        .theme-toggle-btn svg { transition: fill 0.2s; }
+        .sun-icon { display: none; fill: #f39c12; }
+        .moon-icon { display: block; fill: #555; }
+        .theme-toggle-btn:hover .moon-icon { fill: #004b87; }
 
-        nav {
-            position: fixed; top: 0; width: 100%; display: flex; justify-content: center; padding: 15px 0;
-            background-color: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); z-index: 1000;
+        .container { max-width: 950px; margin: 60px auto 100px auto; padding: 0 20px; display: flex; gap: 60px; }
+        
+        .sidebar { flex: 0 0 200px; text-align: center; }
+        
+        .profile-img { 
+            width: 180px; 
+            height: 220px; 
+            background-color: #f0f0f0; 
+            margin: 0 auto 15px auto; 
+            border-radius: 4px;
+            object-fit: cover; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
         }
+        .sidebar h2 { font-size: 24px; margin: 0 0 5px 0; color: #004b87; font-weight: bold; }
+        .sidebar p { font-size: 14px; margin: 3px 0; color: #555; }
+        
+        .social-icons { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
+        .social-icons svg { width: 20px; height: 20px; fill: #555; transition: fill 0.2s; }
+        .social-icons a:hover svg { fill: #004b87; }
 
-        nav a { color: #1d1d1f; text-decoration: none; font-size: 14px; margin: 0 25px; font-weight: 500; transition: color 0.3s ease; }
-        nav a:hover { color: #0066cc; }
+        .content { flex: 1; }
+        .content h3 { font-size: 22px; color: #004b87; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-top: 0; margin-bottom: 30px; }
+        .content p { font-size: 15.5px; margin-bottom: 15px; text-align: justify; }
+        
+        
+        .project-block { margin-bottom: 45px; scroll-margin-top: 100px; }
+        .project-title { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .project-tech { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; color: #004b87; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: block; }
+        
+        
+        .project-link-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        .project-link { font-size: 13px; color: #555; text-decoration: none; font-weight: bold; font-family: -apple-system, sans-serif; border: 1px solid #ccc; padding: 3px 10px; border-radius: 4px; transition: all 0.2s; }
+        .project-link:hover { border-color: #004b87; color: #004b87; background-color: #f0f7ff; }
 
-        .page-header { margin-top: 120px; text-align: center; margin-bottom: 50px; }
-        .page-header h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+        .footer { text-align: center; padding: 40px 0; font-size: 14px; color: #888; border-top: 1px solid #eee; margin-top: 60px; }
 
-        .bento-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; 
-            max-width: 1100px; margin: 0 auto 100px auto; padding: 0 20px;
+        /* Dark Mode */
+        body.dark-mode { background-color: #121212; color: #e0e0e0; }
+        body.dark-mode .top-nav { background-color: #1a1a1a; border-bottom: 1px solid #333; }
+        body.dark-mode .top-nav a { color: #aaa; }
+        body.dark-mode .top-nav a:hover, body.dark-mode .top-nav a.active { color: #4da8da; }
+        
+        body.dark-mode .sun-icon { display: block; fill: #f1c40f; }
+        body.dark-mode .moon-icon { display: none; }
+        
+        body.dark-mode .profile-img { background-color: #333; box-shadow: 0 4px 12px rgba(255,255,255,0.02); }
+        body.dark-mode .sidebar h2 { color: #4da8da; }
+        body.dark-mode .sidebar p { color: #aaa; }
+        body.dark-mode .social-icons svg { fill: #aaa; }
+        
+        body.dark-mode .content h3 { color: #4da8da; border-bottom: 2px solid #333; }
+        body.dark-mode .project-title { color: #fff; }
+        body.dark-mode .project-tech { color: #4da8da; }
+        body.dark-mode .project-link { border-color: #444; color: #aaa; }
+        body.dark-mode .project-link:hover { border-color: #4da8da; color: #4da8da; background-color: transparent; }
+        body.dark-mode .footer { border-top: 1px solid #333; color: #666; }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; align-items: center; margin-top: 30px; }
+            .sidebar { margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; width: 100%; }
+            body.dark-mode .sidebar { border-bottom: 1px solid #333; }
         }
-
-        .bento-item {
-            background-color: #ffffff; border-radius: 24px; padding: 30px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03); 
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            display: flex; flex-direction: column; justify-content: flex-start;
-        }
-
-        .bento-item:hover { transform: scale(1.02); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06); }
-
-        .span-2-cols { grid-column: span 2; }
-        .span-2-rows { grid-row: span 2; }
-
-        .card-tag { font-size: 12px; font-weight: 600; color: #d9501e; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
-        .bento-item h2 { font-size: 24px; margin: 0 0 15px 0; line-height: 1.2; }
-        .bento-item p { color: #515154; font-size: 15px; line-height: 1.5; margin: 0; }
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="index.html">Overview</a>
-        <a href="about.html">Background</a>
-        <a href="projects.html">Research & Projects</a>
-        <a href="experience.html">Experience</a>
+    <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="cv.html">Curriculum Vitae</a>
+        <a href="projects.html" class="active">Projects</a>
+        <span style="color: #ccc; margin: 0 10px;">|</span>
+        
+        <button class="theme-toggle-btn" id="theme-btn" title="Toggle Theme">
+            <svg class="sun-icon" style="width: 20px; height: 20px;" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1l90.3-62.3c4.5-3.1 10.2-3.7 15.2-1.6zM256 160a96 96 0 1 0 0 192 96 96 0 1 0 0-192z"/></svg>
+            <svg class="moon-icon" style="width: 20px; height: 20px;" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+        </button>
     </nav>
 
-    <div class="page-header">
-        <h1>Research & Engineering.</h1>
+    <div class="container">
+        <div class="sidebar">
+            <img class="profile-img" src="selfie.jpg" alt="XiPu Wang">
+            <h2>XiPu Wang</h2>
+            <p style="margin-top: 8px;">Data Science & CS</p>
+            <p>Emory University</p>
+            <p style="font-family: monospace; font-size: 13px; margin-top: 15px;">xipu.wang (at) emory.edu</p>
+
+            <div class="social-icons">
+                <a href="https://github.com/emoryPW" target="_blank" title="GitHub"><svg viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a>
+                <a href="https://www.linkedin.com/in/xipu-wang/" target="_blank" title="LinkedIn"><svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
+            </div>
+        </div>
+
+        <div class="content">
+            
+            <h3>Working Projects</h3>
+            
+            <div class="project-block" id="lihtc">
+                <div class="project-title">
+                    Urban Policy Evaluation: LIHTC Scoring Analysis
+                </div>
+                <span class="project-tech">BERT, Topic Modeling, Large Language Models, Python, QGIS, OpenStreetMap</span>
+                <div class="project-link-group">
+                    <a href="https://github.com/emoryPW/LIHTC-Project" target="_blank" class="project-link">View GitHub Repo</a>
+                </div>
+                <p>Collaborated with <strong>Prof. Kevin McAlister</strong> and <strong>Invest Atlanta</strong> to evaluate the city's Low-Income Housing Tax Credit (LIHTC) scoring system. Architecting the end-to-end data infrastructure, I engineered a robust pipeline using local LLM agents to process raw applications into finalized indicator tables. Specifically, I developed scoring algorithms for critical policy categories, including Stable Communities, Desirable Activities, and Quality Education Areas. Additionally, I was in charge of all visualizations for the project. By applying BERT embeddings and topic modeling to application narratives, we analyzed how subjective language influenced evaluations. Cross-referencing these NLP insights with my generated Folium heatmaps, we uncovered striking geographic disparities—properties on opposite sides of the same street could differ by 30% in scoring. Currently, I am extending this work by developing a ChatGPT-powered decision-support tool to help Invest Atlanta and applicants navigate complex housing rules through natural language.</p>
+            </div>
+
+            <div class="project-block" id="mimic">
+                <div class="project-title">
+                    Multimodal Clinical AI: Predicting Off-Label Drug Use
+                </div>
+                <span class="project-tech">PyTorch, Transformers, XGBoost, Propensity Weighting, Self-Supervised Learning</span>
+                <p>Collaborating with <strong>Prof. Ruoxuan Xiong</strong> to research machine learning methodologies for detecting off-label drug use. Leveraging the EHR database <a href="https://mimic.mit.edu/" target="_blank" style="color: #004b87; font-weight: bold; text-decoration: underline;">MIMIC-IV</a> (~365k patients), I architected a multimodal framework that integrates structured clinical tables with unstructured clinicians' notes to flag medications prescribed outside FDA indications. To handle the complexity of this data, I designed cross-table, self-supervised patient representations and applied inverse propensity weighting with random forests to explore heterogeneous treatment effects. Our approach successfully rediscovered known off-label usage patterns, achieving an AUC-PR of ~0.94. This research, currently in preparation for EMNLP submission, demonstrates how rigorous modeling can illuminate hidden clinical patterns to support evidence-based healthcare.</p>
+            </div>
+
+            <div class="project-block" id="musica">
+                <div class="project-title">
+                    Project Musica: Cross-Platform Music Recommendation Engine
+                </div>
+                <span class="project-tech">Python, Node.js, Supabase, OAuth & API Integration, RESTful APIs, Agile/Scrum</span>
+                <p>Collaborating with peers at Emory University to build a machine learning-powered music recommendation platform. As the core developer for the backend and ML algorithms, I integrated the YouTube API with custom JWT authentication to allow users to seamlessly import playlists from other streaming services. To generate highly personalized recommendations, the engine leverages collaborative filtering alongside <strong>content-based audio spectrogram analysis</strong>. By translating raw audio signals into acoustic features and analyzing user listening patterns, the system delivers precise, cross-platform track recommendations.</p>
+            </div>
+
+
+            <h3 style="margin-top: 50px;">Previous Projects</h3>
+
+            <div class="project-block" id="displacement">
+                <div class="project-title">
+                    Urban Analytics: Atlanta Displacement Risk Prediction
+                </div>
+                <span class="project-tech">Python, BeautifulSoup, PCA/PLS, Gradient Boosting, Regularized Regressions</span>
+                <p>As a Research Assistant in the DataThink program at Emory's <strong>Center of AI</strong>, I assessed displacement and gentrification risks in Atlanta's housing market. To extract insights from fragmented sources, I synthesized a dataset of over 30,000 properties by web-scraping records and integrating transit, socioeconomic, and neighborhood indicators. After performing feature engineering and PCA/PLS across text, tabular, and geospatial data, I applied <strong>regularized regressions and gradient-boosted trees</strong> to analyze affordability pressures. Our models improved hotspot prediction recall by 7.4% and revealed that housing price appreciation far outpaced local income growth in transit-connected neighborhoods. These findings have directly supported Invest Atlanta's urban planning interventions.</p>
+            </div>
+            
+            <div class="project-block" id="traffic">
+                <div class="project-title">
+                    Statewide Traffic Safety & Location Based Alerting System
+                </div>
+                <span class="project-tech">Neural Networks, GeoPandas, OpenAI API, QGIS, Human-Centered Design</span>
+                <p>Investigated the impact of jurisdictional mismatch on intersection safety across Georgia. To quantify abstract risks, I applied neural networks, gradient boosting, and nearest neighbor analysis to predict traffic flows for approximately 250,000 roads statewide. Recognizing that collision risks remain dangerously abstract when confined to dashboards, I focused on making this data accessible to vulnerable road users, such as international students and late-shift workers. To bridge this gap, I built a <strong>human-centered, GPT-powered chatbot</strong> that translates complex geospatial collision insights into location-based safety alerts with plain-language explanations. This project, featured at the Emory Woodruff Library Exhibition, demonstrates how rigorous modeling can be operationalized into inclusive, community-serving tools.</p>
+            </div>
+
+            <h3 style="margin-top: 50px;">Beyond the Screen</h3>
+            <p>In my free time, I stay active by hitting the <strong>basketball</strong> court, and I am a massive fan of <strong>Formula 1</strong> racing. I am also enthusiastic about stock trading. Whether I am analyzing a Grand Prix strategy on a Sunday or researching trends in the stock market during the week, I love diving into fast-moving environments where quick decisions and data-driven insights make all the difference.</p>
+        </div>
     </div>
 
-    <div class="bento-grid">
-        
-        <div class="bento-item span-2-cols">
-            <span class="card-tag">Clinical AI Research</span>
-            <h2>Off-label Drug Use Prediction Model</h2>
-            [cite_start]<p>Developed multimodal models on MIMIC-IV (~365k patients) by integrating structured EHR data with transformer-based text features[cite: 12]. [cite_start]Designed cross-table self-supervised embeddings to improve robustness under missing data and applied inverse propensity weighting and random forests for heterogeneous treatment effect estimation[cite: 13]. [cite_start]Validated models using known COVID-19 a1-blocker results[cite: 14].</p>
-        </div>
-
-        <div class="bento-item span-2-rows" style="background-color: #1d1d1f; color: #fff;">
-            [cite_start]<span class="card-tag" style="color: #06c;">Tech Stack [cite: 33]</span>
-            <h2 style="color: #fff;">My Arsenal.</h2>
-            <p style="color: #a1a1a6;">
-                <br><strong>Languages:</strong><br>
-                • Python, SQL, R, Java, C, Ruby<br><br>
-                <strong>Machine Learning & AI:</strong><br>
-                • XGBoost, Random Forest<br>
-                • LLMs (DeepSeek R1-32B)<br>
-                • NLP & Causal Inference<br><br>
-                <strong>Data & Visualization:</strong><br>
-                • Tableau, Pandas, GeoPandas<br>
-                • PostgreSQL
-            </p>
-        </div>
-
-        <div class="bento-item">
-            <span class="card-tag">Urban Tech & LLMs</span>
-            <h2 style="font-size: 20px;">LIHTC Housing Analysis Pipeline</h2>
-            [cite_start]<p>Engineered a comprehensive data pipeline processing 20+ years of Atlanta LIHTC applications and census data[cite: 18]. [cite_start]Automated extraction and analysis of 1,500+ Excel files by deploying a local AI agent powered by DeepSeek R1-32B model, reducing manual processing time by ~70% and improving data accuracy by 11%[cite: 18].</p>
-        </div>
-
-        <div class="bento-item">
-            <span class="card-tag">Data Engineering</span>
-            <h2 style="font-size: 20px;">QAX Group: LLM Memory Layer</h2>
-            [cite_start]<p>Deployed OpenMemory, an open-source memory layer for LLMs, into QAX's client app to enable persistent user embeddings and long-term conversation context for AI-powered client interactions[cite: 26].</p>
-        </div>
-
+    <div class="footer">
+        <p>XiPu Wang &copy; 2026</p>
+        <img src="https://api.visitorbadge.io/api/visitors?path=xipuwang.github.io&countColor=%23004b87&labelColor=%23555555" alt="Visitor Count" style="vertical-align: middle; margin-top: 5px;">
     </div>
 
+    <script>
+        const themeBtn = document.getElementById('theme-btn');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
 </body>
 </html>
