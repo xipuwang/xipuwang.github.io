@@ -1,197 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XiPu Wang | Projects</title>
-    <style>
-        /* Light Mode */
-        body { 
-            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; 
-            color: #333; background-color: #fff; line-height: 1.6; margin: 0; padding: 0; 
-            transition: background-color 0.3s, color 0.3s; 
-            overflow-y: scroll;
-        }
-        
-        .top-nav { display: flex; justify-content: center; align-items: center; padding: 25px 0; border-bottom: 1px solid #eaeaea; background-color: #fafafa; transition: background-color 0.3s, border-color 0.3s; }
-        .top-nav a { text-decoration: none; color: #555; font-size: 16px; font-weight: bold; margin: 0 20px; transition: color 0.2s; }
-        .top-nav a:hover, .top-nav a.active { color: #004b87; }
-        
-        
-        .theme-toggle-btn { background: none; border: none; cursor: pointer; margin-left: 20px; padding: 5px; display: flex; align-items: center; justify-content: center; outline: none; }
-        .theme-toggle-btn svg { transition: fill 0.2s; }
-        .sun-icon { display: none; fill: #f39c12; }
-        .moon-icon { display: block; fill: #555; }
-        .theme-toggle-btn:hover .moon-icon { fill: #004b87; }
-
-        .container { max-width: 950px; margin: 60px auto 100px auto; padding: 0 20px; display: flex; gap: 60px; }
-        
-        .sidebar { flex: 0 0 200px; text-align: center; }
-        
-        .profile-img { 
-            width: 180px; 
-            height: 220px; 
-            background-color: #f0f0f0; 
-            margin: 0 auto 15px auto; 
-            border-radius: 4px;
-            object-fit: cover; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-        }
-        .sidebar h2 { font-size: 24px; margin: 0 0 5px 0; color: #004b87; font-weight: bold; }
-        .sidebar p { font-size: 14px; margin: 3px 0; color: #555; }
-        
-        .social-icons { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
-        .social-icons svg { width: 20px; height: 20px; fill: #555; transition: fill 0.2s; }
-        .social-icons a:hover svg { fill: #004b87; }
-
-        .content { flex: 1; }
-        .content h3 { font-size: 22px; color: #004b87; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-top: 0; margin-bottom: 30px; }
-        .content p { font-size: 15.5px; margin-bottom: 15px; text-align: justify; }
-        
-        
-        .project-block { margin-bottom: 45px; scroll-margin-top: 100px; }
-        .project-title { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .project-tech { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; color: #004b87; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: block; }
-        
-        
-        .project-link-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        .project-link { font-size: 13px; color: #555; text-decoration: none; font-weight: bold; font-family: -apple-system, sans-serif; border: 1px solid #ccc; padding: 3px 10px; border-radius: 4px; transition: all 0.2s; }
-        .project-link:hover { border-color: #004b87; color: #004b87; background-color: #f0f7ff; }
-
-        .footer { text-align: center; padding: 40px 0; font-size: 14px; color: #888; border-top: 1px solid #eee; margin-top: 60px; }
-
-        /* Dark Mode */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-        body.dark-mode .top-nav { background-color: #1a1a1a; border-bottom: 1px solid #333; }
-        body.dark-mode .top-nav a { color: #aaa; }
-        body.dark-mode .top-nav a:hover, body.dark-mode .top-nav a.active { color: #4da8da; }
-        
-        body.dark-mode .sun-icon { display: block; fill: #f1c40f; }
-        body.dark-mode .moon-icon { display: none; }
-        
-        body.dark-mode .profile-img { background-color: #333; box-shadow: 0 4px 12px rgba(255,255,255,0.02); }
-        body.dark-mode .sidebar h2 { color: #4da8da; }
-        body.dark-mode .sidebar p { color: #aaa; }
-        body.dark-mode .social-icons svg { fill: #aaa; }
-        
-        body.dark-mode .content h3 { color: #4da8da; border-bottom: 2px solid #333; }
-        body.dark-mode .project-title { color: #fff; }
-        body.dark-mode .project-tech { color: #4da8da; }
-        body.dark-mode .project-link { border-color: #444; color: #aaa; }
-        body.dark-mode .project-link:hover { border-color: #4da8da; color: #4da8da; background-color: transparent; }
-        body.dark-mode .footer { border-top: 1px solid #333; color: #666; }
-
-        @media (max-width: 768px) {
-            .container { flex-direction: column; align-items: center; margin-top: 30px; }
-            .sidebar { margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; width: 100%; }
-            body.dark-mode .sidebar { border-bottom: 1px solid #333; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — XiPu Wang</title>
+<meta name="description" content="All projects by XiPu Wang: a privacy-first job-application extension, a Chicago vehicle-theft atlas, local-first tools, and research on housing, clinical and urban data.">
+<link rel="canonical" href="https://xipuwang.github.io/projects.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)">
+<script>
+  /* Apply the saved theme before first paint (no flash). */
+  (function () {
+    var d = document.documentElement;
+    d.className += " js";
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+    } catch (e) {}
+    /* Font preloads need CORS, which file:// pages cannot use: add them only over http(s). */
+    if (location.protocol !== "file:") ["newsreader-display", "schibsted-grotesk"].forEach(function (f) {
+      var l = document.createElement("link");
+      l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "";
+      l.href = "assets/fonts/" + f + ".woff2";
+      document.head.appendChild(l);
+    });
+  })();
+</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XiPu Wang">
+<meta property="og:title" content="Projects — XiPu Wang">
+<meta property="og:description" content="Case studies: browser extension, map explorer, local-first planner, award-search engine, and research on housing, clinical and urban data.">
+<meta property="og:url" content="https://xipuwang.github.io/projects.html">
+<meta property="og:image" content="https://xipuwang.github.io/assets/og/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XiPu Wang — Software &amp; AI. MS CS (AI track), University of Chicago.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — XiPu Wang">
+<meta name="twitter:description" content="Case studies: browser extension, map explorer, local-first planner, award-search engine, and research on housing, clinical and urban data.">
+<meta name="twitter:image" content="https://xipuwang.github.io/assets/og/og-image.jpg">
+<meta name="twitter:image:alt" content="XiPu Wang — Software &amp; AI. MS CS (AI track), University of Chicago.">
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/viz.js" defer></script>
+<script src="js/viz-more.js" defer></script>
+<script src="js/projects.js" defer></script>
 </head>
-<body>
+<body data-page="projects">
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="top-nav">
-        <a href="index.html">Home</a>
-        <a href="cv.html">Curriculum Vitae</a>
-        <a href="projects.html" class="active">Projects</a>
-        <span style="color: #ccc; margin: 0 10px;">|</span>
-        
-        <button class="theme-toggle-btn" id="theme-btn" title="Toggle Theme">
-            <svg class="sun-icon" style="width: 20px; height: 20px;" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1l90.3-62.3c4.5-3.1 10.2-3.7 15.2-1.6zM256 160a96 96 0 1 0 0 192 96 96 0 1 0 0-192z"/></svg>
-            <svg class="moon-icon" style="width: 20px; height: 20px;" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
-        </button>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="XiPu Wang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="m-bg" width="32" height="32" rx="4"/><path class="m-fg" d="M8.5 23.5v-8h7.5v-7h7.5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="m-dot" cx="8.5" cy="23.5" r="2.8"/><circle class="m-dot" cx="23.5" cy="8.5" r="2.8"/></svg>
+      <span class="brand-name">XiPu Wang</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li class="nav-wide"><a href="index.html#work">Work</a></li>
+        <li class="nav-wide"><a href="index.html#experience">Experience</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li class="nav-wide"><a href="index.html#contact">Contact</a></li>
+      </ul>
     </nav>
+    <div class="tools">
+      <button class="icon-btn palette-btn needs-js" type="button" aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span class="label" aria-hidden="true">Search</span><kbd data-kbd-mod aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn theme-btn needs-js" type="button" aria-label="Switch theme">
+        <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-    <div class="container">
-        <div class="sidebar">
-            <img class="profile-img" src="selfie.jpg" alt="XiPu Wang">
-            <h2>XiPu Wang</h2>
-            <p style="margin-top: 8px;">Data Science & CS</p>
-            <p>Emory University</p>
-            <p style="font-family: monospace; font-size: 13px; margin-top: 15px;">xipu.wang (at) emory.edu</p>
-
-            <div class="social-icons">
-                <a href="https://github.com/emoryPW" target="_blank" title="GitHub"><svg viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a>
-                <a href="https://www.linkedin.com/in/xipu-wang/" target="_blank" title="LinkedIn"><svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
-            </div>
-        </div>
-
-        <div class="content">
-            
-            <h3>Working Projects</h3>
-            
-            <div class="project-block" id="lihtc">
-                <div class="project-title">
-                    Urban Policy Evaluation: LIHTC Scoring Analysis
-                </div>
-                <span class="project-tech">BERT, Topic Modeling, Large Language Models, Python, QGIS, OpenStreetMap</span>
-                <div class="project-link-group">
-                    <a href="https://github.com/emoryPW/LIHTC-Project" target="_blank" class="project-link">View GitHub Repo</a>
-                </div>
-                <p>Collaborated with <strong>Prof. Kevin McAlister</strong> and <strong>Invest Atlanta</strong> to evaluate the city's Low-Income Housing Tax Credit (LIHTC) scoring system. Architecting the end-to-end data infrastructure, I engineered a robust pipeline using local LLM agents to process raw applications into finalized indicator tables. Specifically, I developed scoring algorithms for critical policy categories, including Stable Communities, Desirable Activities, and Quality Education Areas. Additionally, I was in charge of all visualizations for the project. By applying BERT embeddings and topic modeling to application narratives, we analyzed how subjective language influenced evaluations. Cross-referencing these NLP insights with my generated Folium heatmaps, we uncovered striking geographic disparities—properties on opposite sides of the same street could differ by 30% in scoring. Currently, I am extending this work by developing a ChatGPT-powered decision-support tool to help Invest Atlanta and applicants navigate complex housing rules through natural language.</p>
-            </div>
-
-            <div class="project-block" id="mimic">
-                <div class="project-title">
-                    Multimodal Clinical AI: Predicting Off-Label Drug Use
-                </div>
-                <span class="project-tech">PyTorch, Transformers, XGBoost, Propensity Weighting, Self-Supervised Learning</span>
-                <p>Collaborating with <strong>Prof. Ruoxuan Xiong</strong> to research machine learning methodologies for detecting off-label drug use. Leveraging the EHR database <a href="https://mimic.mit.edu/" target="_blank" style="color: #004b87; font-weight: bold; text-decoration: underline;">MIMIC-IV</a> (~365k patients), I architected a multimodal framework that integrates structured clinical tables with unstructured clinicians' notes to flag medications prescribed outside FDA indications. To handle the complexity of this data, I designed cross-table, self-supervised patient representations and applied inverse propensity weighting with random forests to explore heterogeneous treatment effects. Our approach successfully rediscovered known off-label usage patterns, achieving an AUC-PR of ~0.94. This research, currently in preparation for EMNLP submission, demonstrates how rigorous modeling can illuminate hidden clinical patterns to support evidence-based healthcare.</p>
-            </div>
-
-            <div class="project-block" id="musica">
-                <div class="project-title">
-                    Project Musica: Cross-Platform Music Recommendation Engine
-                </div>
-                <span class="project-tech">Python, Node.js, Supabase, OAuth & API Integration, RESTful APIs, Agile/Scrum</span>
-                <p>Collaborating with peers at Emory University to build a machine learning-powered music recommendation platform. As the core developer for the backend and ML algorithms, I integrated the YouTube API with custom JWT authentication to allow users to seamlessly import playlists from other streaming services. To generate highly personalized recommendations, the engine leverages collaborative filtering alongside <strong>content-based audio spectrogram analysis</strong>. By translating raw audio signals into acoustic features and analyzing user listening patterns, the system delivers precise, cross-platform track recommendations.</p>
-            </div>
-
-
-            <h3 style="margin-top: 50px;">Previous Projects</h3>
-
-            <div class="project-block" id="displacement">
-                <div class="project-title">
-                    Urban Analytics: Atlanta Displacement Risk Prediction
-                </div>
-                <span class="project-tech">Python, BeautifulSoup, PCA/PLS, Gradient Boosting, Regularized Regressions</span>
-                <p>As a Research Assistant in the DataThink program at Emory's <strong>Center of AI</strong>, I assessed displacement and gentrification risks in Atlanta's housing market. To extract insights from fragmented sources, I synthesized a dataset of over 30,000 properties by web-scraping records and integrating transit, socioeconomic, and neighborhood indicators. After performing feature engineering and PCA/PLS across text, tabular, and geospatial data, I applied <strong>regularized regressions and gradient-boosted trees</strong> to analyze affordability pressures. Our models improved hotspot prediction recall by 7.4% and revealed that housing price appreciation far outpaced local income growth in transit-connected neighborhoods. These findings have directly supported Invest Atlanta's urban planning interventions.</p>
-            </div>
-            
-            <div class="project-block" id="traffic">
-                <div class="project-title">
-                    Statewide Traffic Safety & Location Based Alerting System
-                </div>
-                <span class="project-tech">Neural Networks, GeoPandas, OpenAI API, QGIS, Human-Centered Design</span>
-                <p>Investigated the impact of jurisdictional mismatch on intersection safety across Georgia. To quantify abstract risks, I applied neural networks, gradient boosting, and nearest neighbor analysis to predict traffic flows for approximately 250,000 roads statewide. Recognizing that collision risks remain dangerously abstract when confined to dashboards, I focused on making this data accessible to vulnerable road users, such as international students and late-shift workers. To bridge this gap, I built a <strong>human-centered, GPT-powered chatbot</strong> that translates complex geospatial collision insights into location-based safety alerts with plain-language explanations. This project, featured at the Emory Woodruff Library Exhibition, demonstrates how rigorous modeling can be operationalized into inclusive, community-serving tools.</p>
-            </div>
-
-            <h3 style="margin-top: 50px;">Beyond the Screen</h3>
-            <p>In my free time, I stay active by hitting the <strong>basketball</strong> court, and I am a massive fan of <strong>Formula 1</strong> racing. I am also enthusiastic about stock trading. Whether I am analyzing a Grand Prix strategy on a Sunday or researching trends in the stock market during the week, I love diving into fast-moving environments where quick decisions and data-driven insights make all the difference.</p>
-        </div>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Projects</h1>
+      <div class="intro">
+        <p><span data-count="all">13</span> projects: <span data-count="featured">4</span> recent builds, <span data-count="research">5</span> research and team projects, and <span data-count="more">4</span> smaller ones. Open any card for the case study.</p>
+        <p data-bind="profile.howIWork">Most of my recent projects are built spec-first with AI coding assistants. I write the spec, make the design decisions, set the test strategy and review the changes.</p>
+      </div>
     </div>
 
-    <div class="footer">
-        <p>XiPu Wang &copy; 2026</p>
-        <img src="https://api.visitorbadge.io/api/visitors?path=xipuwang.github.io&countColor=%23004b87&labelColor=%23555555" alt="Visitor Count" style="vertical-align: middle; margin-top: 5px;">
+    <div id="explorer" data-render></div>
+    <noscript data-gen="projects"><div class="nojs"><h2>Featured</h2><article id="job-helper"><h3>Job Application Helper</h3><p class="mono">Browser extension · Full-stack · Privacy · AI-assisted drafting · Aug 2026 – present</p><p>A Manifest V3 extension that fills job applications on ATS sites and helps draft long answers from the user's own resume. Autofill runs through per-ATS adapters plus a generic heuristic engine, and every field write is read back and reported as filled, skipped or failed with a reason. Resumes (text PDF or DOCX) are parsed locally into reviewable evidence snippets, with optional bring-your-own-key AI whose output is validated against the source text. Data is stored locally in the browser; text goes to an AI provider only when the user adds their own key.</p><ul><li>Adapters for Greenhouse, Lever and Workday, with selectors kept in data files, plus a generic heuristic engine.</li><li>Every field write is verified by reading the value back and reported as filled, skipped or failed.</li><li>Never submits an application: a smoke test fails if any submit is attempted.</li><li>Demographic and EEO fields are excluded from autofill.</li><li>Layout-aware PDF text extraction (two-column layouts, rotation) plus DOCX; AI extraction is checked against the source text and numbers.</li><li>Bring-your-own-key provider layer for OpenAI-compatible, Anthropic and Gemini APIs, with a local heuristic fallback when no key is set.</li><li>Typed cross-context messaging with zod schemas, and architecture tests that enforce module boundaries.</li><li>A companion offline web app, Job Helper Lite, edits and merges the extension's JSON backup under a no-network content-security policy.</li></ul><p class="mono">Stack: TypeScript (strict), React 19, WXT (Manifest V3), Tailwind CSS 4, Dexie / IndexedDB, zod, pdfjs-dist, mammoth (DOCX), Vitest, Playwright smoke scripts</p></article><article id="chicago-atlas"><h3>Chicago Vehicle Atlas</h3><p class="mono">Full-stack · Data engineering · Geospatial · Sep 2026 – present</p><p>An independent atlas of Chicago vehicle-theft reports and tow records with Leaflet maps, date and type filters, and a paginated Express API. Python ingestion is resumable (SQLite checkpoints, idempotent upserts, block-level geocoding). The UI is explicit about what the data can and cannot say: source coverage and limits are documented.</p><ul><li>Leaflet maps with date and type filters over a paginated Express API.</li><li>Resumable Python ingestion with SQLite checkpoints, idempotent upserts and block-level geocoding.</li><li>Source coverage and limits are documented and surfaced in the UI.</li><li>Combines official theft reports with tow (&quot;Find My Car&quot;) records.</li></ul><p class="mono">Stack: TypeScript, React 18, Vite, Leaflet, Express, SQLite (node:sqlite), Python 3 (stdlib), Vitest, Playwright, GitHub Actions</p></article><article id="learning-os"><h3>Learning OS</h3><p class="mono">Full-stack · Productivity · Local-first · Sep 2026 – present</p><p>A single-user planner that runs entirely on the user's machine. AI never writes directly: it proposes changes that the user reviews and accepts. The product UI is in Chinese; the code, API and tests are in English.</p><ul><li>Runs entirely on the user's machine.</li><li>Human-in-the-loop AI proposal protocol: AI never writes directly; it proposes changes that the user reviews and accepts.</li><li>FastAPI and Pydantic v2 over SQLite with raw SQL, no ORM.</li><li>End-to-end tests run on desktop and at 375px mobile width.</li><li>Product UI in Chinese; code, API and tests in English.</li></ul><p class="mono">Stack: Python 3.12, FastAPI, Pydantic v2, SQLite (raw SQL, no ORM), uv, React 19, TypeScript, Vite, TanStack Query, React Router, Playwright</p></article><article id="pointer"><h3>pointer</h3><p class="mono">Algorithms · Backend · Full-stack · Sep 2026</p><p>A rules-based search engine that combines separately booked award legs under shared point balances. The core is a depth-first search with backtracking that deducts shared balances and enforces minimum connection times as UTC instants. Per-leg greedy choice is demonstrably wrong, and the tests encode that.</p><ul><li>Depth-first search with backtracking over shared point balances; minimum connection times enforced as UTC instants.</li><li>Explicit compute budget (step counter, time limit, cancel signal) that raises instead of returning a partial list as complete.</li><li>Hypothesis property tests and time-zone cases.</li><li>Production profile keeps balances out of URLs and redacts logs.</li><li>Hardened local container: read-only, non-root, capabilities dropped, loopback only.</li><li>Real data enters only through the user's own network-capture import, with a sanitizer and a leak check.</li></ul><p class="mono">Stack: Python 3.12, FastAPI, Pydantic v2, Jinja2, HTMX, SQLite, httpx, Playwright, pytest / Hypothesis, Docker, uv</p></article><h2>Research &amp; team work</h2><article id="lihtc-prototype"><h3>LIHTC Site-Scoring Prototype</h3><p class="mono">Geospatial · Machine learning · Urban data · Team project</p><p>A Streamlit app that scores a Georgia site against the location criteria of the Qualified Allocation Plan. It has four scoring criteria, a prediction-model page (XGBoost) and a chatbot that answers questions about the QAP document. I led the team, and we presented the prototype to Invest Atlanta.</p><ul><li>My part: the hub-first transit scoring. Transit hubs within 1 mile score 4–5 points by distance band, with a stop-based fallback.</li><li>Moved the transit calculation toward a server-side PostGIS distance query.</li><li>Four scoring criteria, a prediction-model page (XGBoost) and a QAP document-assistant chatbot.</li></ul><p class="mono">Stack: Python, Streamlit, GeoPandas, Folium, Shapely, OSMnx, XGBoost, scikit-learn, PostGIS</p></article><article id="lihtc-pipeline"><span id="lihtc"></span><h3>LIHTC Scoring Replication &amp; Mapping</h3><p class="mono">Data engineering · Geospatial · Urban data · Team project</p><p>A team pipeline that replicates Georgia's 2024 QAP site scoring and maps the results. My contribution is the application-data extraction: pandas and openpyxl parsing of the yearly 9% LIHTC application workbooks into analysis tables. The scoring modules were written by the team. <a href="https://github.com/emoryPW/LIHTC-Project">Source on GitHub</a>.</p><ul><li>My part: parsing yearly 9% LIHTC application workbooks (2005–2023, ~1,270 application worksheets) into analysis tables.</li><li>The repo's scoring modules cover Stable Communities, Desirable/Undesirable Activities, Quality Education Area, Housing Needs, transit options and Economic Development Proximity.</li><li>Exports about 18 Folium heatmaps.</li></ul><p class="mono">Stack: Python, pandas, openpyxl, Folium</p></article><article id="mimic-offlabel"><span id="mimic"></span><h3>Off-label drug-use classification (MIMIC-IV)</h3><p class="mono">Machine learning · Clinical data · Aug 2025 – Jun 2026</p><p>Research on off-label drug use in MIMIC-IV. The pipeline combines structured EHR data with transformer-based text features, learns self-supervised embeddings across EHR tables, and trains Random Forest and XGBoost classifiers. Inverse propensity weighting is used to study treatment outcomes. I contributed to manuscript preparation.</p><ul><li>Reproducible pipeline over structured EHR tables and transformer-based text features.</li><li>Self-supervised embeddings across EHR tables; Random Forest and XGBoost models.</li><li>Inverse propensity weighting to study treatment outcomes.</li><li>Contributed to manuscript preparation.</li></ul><p class="mono">Stack: Python, PyTorch, Transformers, XGBoost, scikit-learn, Inverse propensity weighting</p></article><article id="atlanta-displacement"><span id="displacement"></span><h3>Atlanta Displacement Risk</h3><p class="mono">Machine learning · Urban data · Feb 2024 – May 2024</p><p>Research on displacement risk in Atlanta. I scraped 30,000+ property records with BeautifulSoup, integrated transit and socioeconomic data for neighborhood-level analysis, and developed logistic regression and tree-based models to assess gentrification risk. We presented the findings to an audience of 200+.</p><ul><li>Scraped 30,000+ property records with BeautifulSoup.</li><li>Integrated transit and socioeconomic data at the neighborhood level.</li><li>Logistic regression and tree-based models for gentrification risk.</li><li>Presented to an audience of 200+.</li></ul><p class="mono">Stack: Python, BeautifulSoup, Logistic regression, Tree-based models</p></article><article id="traffic-safety"><span id="traffic"></span><h3>Statewide Traffic Safety &amp; Chatbot</h3><p class="mono">Geospatial · Urban data · Jun 2024 – Aug 2024</p><p>I analyzed how traffic volume, lane design and geographic factors relate to crash risk, and mapped crash distributions with GeoPandas. I also built an AI chatbot for traffic-regulation questions. The work was presented at the Emory AI Research Fair and featured in the Emory Woodruff Library exhibition.</p><ul><li>Crash-risk analysis across traffic volume, lane design and geographic factors.</li><li>Crash distributions mapped with GeoPandas.</li><li>AI chatbot for traffic-regulation questions.</li><li>Presented at the Emory AI Research Fair; featured in the Emory Woodruff Library exhibition.</li></ul><p class="mono">Stack: Python, GeoPandas</p></article><h2>More</h2><article id="barra-risk-model"><h3>Barra-style risk model for China A-shares (reproduction)</h3><p class="mono">Finance · Statistics · Aug 2026</p><p>An AI-assisted reproduction of a Barra-style risk model for China A-shares. It is not a production model and not a trading strategy. The five-stage pipeline runs from factor exposures through cross-sectional regression, factor covariance and specific risk to a bias test.</p><ul><li>Five stages: exposure → cross-sectional regression → factor covariance → specific risk → bias test.</li><li>29 third-level factors: 13 price/volume and 16 financial.</li><li>Documented design choices: market-cap-weighted standardization, sequential orthogonalization, industry-neutral financial factors.</li><li>Validation scripts and a written limitations report that records a failed tuning attempt that was rolled back.</li></ul><p class="mono">Stack: Python, pandas, NumPy, Parquet, WLS regression</p></article><article id="remote-control"><h3>Remote Control: Phone approvals for CLI agents</h3><p class="mono">Developer tools · Aug 2026</p><p>A small Python daemon (standard library only) plus a hook/plugin that forwards permission prompts from terminal coding agents to a Telegram bot, so they can be approved from a phone. It comes with install and uninstall scripts and runs as a launchd service.</p><ul><li>Standard-library-only Python daemon.</li><li>Hook/plugin that forwards agent permission prompts to a Telegram bot.</li><li>Install and uninstall scripts; runs as a launchd service.</li></ul><p class="mono">Stack: Python, Telegram Bot API, tmux, launchd, Bash, JavaScript plugin</p></article><article id="unemployment-eda"><h3>US Unemployment 2021: exploratory analysis (QTM 302W)</h3><p class="mono">Statistics · Team project</p><p>An exploratory analysis of 2021 US unemployment for QTM 302W, using IPUMS USA microdata broken down by state, race, sex, age and education. Written in R Markdown with the tidyverse and ggplot2, and reproducible with renv. <a href="https://github.com/emoryPW/project_302">Source on GitHub</a>.</p><p class="mono">Stack: R, R Markdown, tidyverse, ggplot2, IPUMS USA, renv</p></article><article id="musica"><h3>Project Musica</h3><p class="mono">Backend · Team project</p><p>A team-built music-recommendation app. I contributed the YouTube Data API integration: the Google OAuth flow, token storage and JWT-protected playlist endpoints. Teammates built the UI, the audio-spectrogram similarity and the collaborative filtering.</p><p class="mono">Stack: Node.js, Express, googleapis (YouTube Data API v3), JWT</p></article></div></noscript>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <ul class="foot-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="https://github.com/emoryPW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/xipu-wang/">LinkedIn</a></li>
+        <li><a href="resume.pdf" type="application/pdf">Resume (PDF)</a></li>
+      </ul>
+      <p class="foot-keys mono needs-js"><span><kbd data-kbd-mod>Ctrl K</kbd> search</span><span><kbd>/</kbd> also works</span><span><kbd>←</kbd><kbd>→</kbd> in a case study</span></p>
     </div>
-
-    <script>
-        const themeBtn = document.getElementById('theme-btn');
-        const body = document.body;
-
-        if (localStorage.getItem('theme') === 'dark') {
-            body.classList.add('dark-mode');
-        }
-
-        themeBtn.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            if (body.classList.contains('dark-mode')) {
-                localStorage.setItem('theme', 'dark');
-            } else {
-                localStorage.setItem('theme', 'light');
-            }
-        });
-    </script>
+    <p class="foot-meta mono"><span>© 2026 XiPu Wang</span><span>Last updated: <span data-bind="updatedLabel">Oct 2026</span></span></p>
+  </div>
+</footer>
 </body>
 </html>

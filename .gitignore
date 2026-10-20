@@ -1,0 +1,9 @@
+# macOS Finder metadata (holds local folder paths); never publish it.
+.DS_Store
+
+# Local-only notes and working files. GitHub Pages serves every committed file,
+# so anything private must stay out of the repo.
+PROGRESS.md
+resume-work/
+XiPuWang_Resume_*.pdf
+node_modules/
