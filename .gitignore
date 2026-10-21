@@ -7,3 +7,6 @@ PROGRESS.md
 resume-work/
 XiPuWang_Resume_*.pdf
 node_modules/
+
+# Browser test output (screenshots, audit reports)
+tests/browser/.output/

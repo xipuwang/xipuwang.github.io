@@ -107,7 +107,7 @@ for (const file of pages) {
   for (const m of html.matchAll(/<meta\s[^>]*content\s*=\s*["'](https?:[^"']+)["']/gi))
     check(m[1], file, `${file}:${lineOf(m.index)} meta`);
   // Inline scripts that build tags from strings, e.g. 404.html: root + 'js/data.js'
-  for (const m of html.matchAll(/\+\s*(["'])((?:[\w-]+\/)*[\w.-]+\.(?:css|js|svg|png|jpe?g|webp|woff2|pdf|html))(?=["'?#])/g))
+  for (const m of html.matchAll(/\+\s*(["'])((?:[\w-]+\/)*[\w.-]+\.(?:css|js|svg|ico|png|jpe?g|webp|woff2|pdf|html))(?=["'?#])/g))
     check("/" + m[2], file, `${file}:${lineOf(m.index)} inline script`);
   for (const m of html.matchAll(/"(?:url|image|@id)"\s*:\s*"([^"]+)"/g)) check(m[1], file, `${file}:${lineOf(m.index)} JSON-LD`);
 }
@@ -119,7 +119,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "css")).filter((f) => f.endsWith(
 }
 
 /* ---- path-like string literals in JS (resolved against the root pages that load them) */
-const ASSET = /^\/?(?:[\w.-]+\/)*[\w.-]+\.(?:html|pdf|woff2|jpe?g|webp|png|svg|xml|txt)(?:#[\w-]+)?$/; // no .js/.css: "Node.js" is prose
+const ASSET = /^\/?(?:[\w.-]+\/)*[\w.-]+\.(?:html|pdf|woff2|jpe?g|webp|png|svg|ico|xml|txt)(?:#[\w-]+)?$/; // no .js/.css: "Node.js" is prose
 for (const f of fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js"))) {
   const js = read(`js/${f}`);
   for (const m of js.matchAll(/(["'])((?:(?!\1)[^\\\n])+)\1/g)) {

@@ -1,0 +1,19 @@
+{
+  "name": "xipuwang-site-browser-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser regression, accessibility and Lighthouse checks for xipuwang.github.io",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "test": "node regression.mjs",
+    "a11y": "node a11y.mjs",
+    "lighthouse": "node lighthouse.mjs",
+    "links": "node ../../scripts/check-links.mjs --require-tracked",
+    "all": "npm run links && npm test -- --index && npm run a11y -- --index && npm run lighthouse -- --index"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.3",
+    "lighthouse": "13.5.0",
+    "playwright": "1.49.1"
+  }
+}
